@@ -1,6 +1,7 @@
 name: PrSAT family contracts
 
 on:
+  workflow_call:
   push:
   pull_request:
   schedule:
@@ -30,6 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          repository: fitelson/PrSAT-family-contracts
           path: contracts
       - uses: actions/checkout@v7
         with:
