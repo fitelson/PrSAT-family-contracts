@@ -1,0 +1,14 @@
+{
+  "name": "prsat-family-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:app": "node scripts/run-app.mjs",
+    "test:family": "node scripts/run-family.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1"
+  }
+}

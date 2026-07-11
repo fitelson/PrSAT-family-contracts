@@ -1,0 +1,62 @@
+name: PrSAT family contracts
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  contracts:
+    name: ${{ matrix.profile }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: prsat-3.0
+            repository: fitelson/PrSAT
+            ref: prsat-3.0
+          - profile: prsat-3.1-experimental
+            repository: fitelson/PrSAT
+            ref: main
+          - profile: prsat-3.1-public
+            repository: fitelson/PrSAT
+            ref: prsat-3.1-z3-public
+          - profile: poppersat
+            repository: fitelson/PopperSAT
+            ref: master
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: contracts
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.ref }}
+          path: app
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: |
+            contracts/package-lock.json
+            app/package-lock.json
+      - run: npm ci
+        working-directory: contracts
+      # Some historical application branches predate strict lockfile hygiene.
+      # Install their declared toolchain without rewriting the checked-out files.
+      - run: npm install --ignore-scripts
+        working-directory: app
+      - run: npx playwright install --with-deps chromium
+        working-directory: contracts
+      - run: npm run test:app -- ${{ matrix.profile }} ../app
+        working-directory: contracts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-${{ matrix.profile }}
+          path: |
+            contracts/playwright-report/
+            contracts/test-results/
