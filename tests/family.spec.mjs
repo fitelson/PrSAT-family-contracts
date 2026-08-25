@@ -16,7 +16,7 @@ const ids = Object.freeze({
 })
 
 const load = async page => {
-  await page.goto('/')
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
   await expect(page).toHaveTitle(profile.title)
   await expect(page.getByTestId(ids.z3Status)).toBeEmpty({ timeout: DEFAULT_TIMEOUT })
 }
