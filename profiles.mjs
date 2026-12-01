@@ -1,4 +1,5 @@
-const profile = (name, title, probability) => Object.freeze({ name, title, probability })
+// `regular` says whether the app has the Regular option. PopperSAT does not.
+const profile = (name, title, probability, regular = true) => Object.freeze({ name, title, probability, regular })
 
 export const profiles = Object.freeze({
   'prsat-3.0': profile('PrSAT 3.0', 'PrSAT 3.0', sentence => `Pr(${sentence})`),
@@ -12,7 +13,13 @@ export const profiles = Object.freeze({
     'PrSAT 3.1 (Experimental)',
     sentence => `Pr(${sentence})`,
   ),
-  poppersat: profile('PopperSAT', 'PopperSAT 1.0', sentence => `Pr(${sentence} | true)`),
+  poppersat: profile('PopperSAT', 'PopperSAT 1.0', sentence => `Pr(${sentence} | true)`, false),
+  // TwistPrSAT is not in the CI matrix; this profile is for local runs.
+  twistprsat: profile(
+    'TwistPrSAT',
+    'TwistPrSAT — LET_K+ probability satisfiability',
+    sentence => `Pr(${sentence})`,
+  ),
 })
 
 export const getProfile = name => {
