@@ -4,8 +4,6 @@ on:
   workflow_call:
   push:
   pull_request:
-  schedule:
-    - cron: '17 9 * * *'
   workflow_dispatch:
 
 jobs:
