@@ -2,7 +2,7 @@
 const profile = (name, title, probability, regular = true) => Object.freeze({ name, title, probability, regular })
 
 export const profiles = Object.freeze({
-  'prsat-3.0': profile('PrSAT 3.0', 'PrSAT 3.0', sentence => `Pr(${sentence})`),
+  'prsat-3.0': profile('PrSAT 3.1', 'PrSAT 3.1', sentence => `Pr(${sentence})`),
   'prsat-3.1-experimental': profile(
     'PrSAT 3.1 experimental',
     'PrSAT 3.1 (experimental)',
